@@ -1,0 +1,33 @@
+# === Core PyTorch untuk Jetson (CUDA 11.8 / 12.1 + TensorRT) ===
+# JANGAN install torch dari pip biasa! Pakai wheel resmi NVIDIA
+# Cara install (copy-paste di terminal Jetson):
+# JetPack 5.x (CUDA 11.8)
+# wget https://developer.download.nvidia.com/compute/redist/jp/v50/pytorch/torch-2.1.0a0+41361538.nv23.06-cp38-cp38-linux_aarch64.whl
+# pip install torch-2.1.0a0+41361538.nv23.06-cp38-cp38-linux_aarch64.whl
+
+# JetPack 6.x (CUDA 12.2 atau 12.4) → pakai yang ini (paling baru 2025)
+torch==2.4.0
+torchvision==0.19.0
+torchaudio==2.4.0
+# Install dengan:
+pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+
+# === YOLOv8 (ultralytics) ===
+ultralytics==8.3.6          # versi terbaru 2025, sangat stabil di Jetson
+
+# === OpenCV (sudah include CUDA di Jetson) ===
+opencv-python==4.10.0.84    # versi terbaru yang kompatibel Jetson
+
+# === Lain-lain (ringan) ===
+numpy==1.24.4               # jangan lebih tinggi dari 1.24 di Python 3.8 Jetson
+matplotlib==3.8.4
+opencv-contrib-python==4.10.0.84   # kalau butuh extra module
+pyserial==3.5               # kalau nanti pakai Modbus/RTU ke gripper
+socket
+threading
+time
+math
+
+# === Opsional (kalau mau simpan video / logging) ===
+pandas
+tqdm
